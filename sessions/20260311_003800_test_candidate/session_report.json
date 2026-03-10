@@ -1,0 +1,101 @@
+{
+  "session_id": "20260311_003800_test_candidate",
+  "candidate_name": "test_candidate",
+  "start_time": "2026-03-11T00:38:00.393502",
+  "end_time": "2026-03-11T00:38:45.789791",
+  "total_alerts": 7,
+  "alerts": [
+    {
+      "index": 1,
+      "alert_type": "audio_no_lip_sync",
+      "timestamp_s": 9.55,
+      "timestamp_hms": "00:09.55",
+      "similarity": 0.8004,
+      "confidence": 0.55,
+      "is_whisper": false,
+      "lips_moving": false,
+      "lip_mar": 0.038,
+      "audio_file": "alert_001_audio_no_lip_sync.wav",
+      "message": "Enrolled voice detected but candidate lips are not moving. Possible pre-recorded audio playback."
+    },
+    {
+      "index": 2,
+      "alert_type": "audio_no_lip_sync",
+      "timestamp_s": 14.55,
+      "timestamp_hms": "00:14.55",
+      "similarity": 0.8231,
+      "confidence": 0.55,
+      "is_whisper": false,
+      "lips_moving": false,
+      "lip_mar": 0.038,
+      "audio_file": "alert_002_audio_no_lip_sync.wav",
+      "message": "Enrolled voice detected but candidate lips are not moving. Possible pre-recorded audio playback."
+    },
+    {
+      "index": 3,
+      "alert_type": "unknown_speaker",
+      "timestamp_s": 17.08,
+      "timestamp_hms": "00:17.08",
+      "similarity": 0.5824,
+      "confidence": 0.4176,
+      "is_whisper": false,
+      "lips_moving": false,
+      "lip_mar": 0.038,
+      "audio_file": "alert_003_unknown_speaker.wav",
+      "message": "Voice does not match enrolled candidate (similarity=0.58, threshold=0.75)."
+    },
+    {
+      "index": 4,
+      "alert_type": "unknown_speaker",
+      "timestamp_s": 22.66,
+      "timestamp_hms": "00:22.66",
+      "similarity": 0.7349,
+      "confidence": 0.2651,
+      "is_whisper": false,
+      "lips_moving": false,
+      "lip_mar": 0.038,
+      "audio_file": "alert_004_unknown_speaker.wav",
+      "message": "Voice does not match enrolled candidate (similarity=0.73, threshold=0.75)."
+    },
+    {
+      "index": 5,
+      "alert_type": "audio_no_lip_sync",
+      "timestamp_s": 25.17,
+      "timestamp_hms": "00:25.17",
+      "similarity": 0.8269,
+      "confidence": 0.55,
+      "is_whisper": false,
+      "lips_moving": false,
+      "lip_mar": 0.038,
+      "audio_file": "alert_005_audio_no_lip_sync.wav",
+      "message": "Enrolled voice detected but candidate lips are not moving. Possible pre-recorded audio playback."
+    },
+    {
+      "index": 6,
+      "alert_type": "unknown_speaker",
+      "timestamp_s": 30.19,
+      "timestamp_hms": "00:30.19",
+      "similarity": 0.6293,
+      "confidence": 0.3707,
+      "is_whisper": false,
+      "lips_moving": false,
+      "lip_mar": 0.0186,
+      "audio_file": "alert_006_unknown_speaker.wav",
+      "message": "Voice does not match enrolled candidate (similarity=0.63, threshold=0.75)."
+    },
+    {
+      "index": 7,
+      "alert_type": "unknown_speaker",
+      "timestamp_s": 35.2,
+      "timestamp_hms": "00:35.20",
+      "similarity": 0.4617,
+      "confidence": 0.5383,
+      "is_whisper": false,
+      "lips_moving": true,
+      "lip_mar": 0.0631,
+      "audio_file": "alert_007_unknown_speaker.wav",
+      "message": "Voice does not match enrolled candidate (similarity=0.46, threshold=0.75)."
+    }
+  ],
+  "full_audio_file": "full_session.wav"
+}

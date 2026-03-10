@@ -1,0 +1,23 @@
+{
+  "session_id": "20260311_003853_test_candidate",
+  "candidate_name": "test_candidate",
+  "start_time": "2026-03-11T00:38:53.081291",
+  "end_time": "2026-03-11T00:39:20.945789",
+  "total_alerts": 1,
+  "alerts": [
+    {
+      "index": 1,
+      "alert_type": "unknown_speaker",
+      "timestamp_s": 8.48,
+      "timestamp_hms": "00:08.48",
+      "similarity": 0.6465,
+      "confidence": 0.3535,
+      "is_whisper": false,
+      "lips_moving": true,
+      "lip_mar": 0.1103,
+      "audio_file": "alert_001_unknown_speaker.wav",
+      "message": "Voice does not match enrolled candidate (similarity=0.65, threshold=0.75)."
+    }
+  ],
+  "full_audio_file": "full_session.wav"
+}
