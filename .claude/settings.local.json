@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(cd \"D:/VS Code/audioVideo\" && .venv/Scripts/python.exe -c \"import resemblyzer; print\\('resemblyzer ok'\\)\" 2>&1 | cat)",
-      "Bash(cd \"D:/VS Code/audioVideo\" && uv sync 2>&1 | tail -5)"
+      "Bash(cd \"D:/VS Code/audioVideo\" && uv sync 2>&1 | tail -5)",
+      "Bash(which uv:*)",
+      "Bash(uv pip:*)"
     ]
   }
 }

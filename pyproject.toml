@@ -1,32 +1,13 @@
 [project]
-name = "audiovideo"
+name = "proctor"
 version = "0.1.0"
-description = "AI-powered proctoring system - audio/video analysis backend"
-readme = "README.md"
+description = "Exam proctoring monitor — lip tracking + audio detection"
 requires-python = ">=3.12"
 dependencies = [
-    # Audio processing
-    "noisereduce>=3.0.3",
-    "librosa>=0.10.2",
-    "soundfile>=0.12.1",
-    "sounddevice>=0.5.1",
-    # Speaker verification (neural, preferred)
-    "resemblyzer>=0.1.1.dev0",
-    "webrtcvad-wheels>=2.0.14",   # pre-built webrtcvad for Windows (fixes resemblyzer)
-    "setuptools>=75.0.0",          # provides pkg_resources needed by webrtcvad
-    # Video
     "mediapipe>=0.10.18",
     "opencv-python>=4.10.0.84",
-    # Numerics
     "numpy>=1.26.4",
-    "scipy>=1.14.1",
-    "scikit-learn>=1.5.2",
-    # Backend API
-    "fastapi>=0.115.6",
-    "uvicorn[standard]>=0.32.1",
-    "sqlalchemy>=2.0.36",
-    "asyncpg>=0.30.0",
-    "python-multipart>=0.0.18",
-    "pydantic>=2.10.3",
-    "alembic>=1.14.0",
+    "pyaudio>=0.2.14",
+    "silero-vad>=6.2.1",
+    "torch>=2.0.0",
 ]
