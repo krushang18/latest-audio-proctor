@@ -111,10 +111,16 @@ def run_session(verifier: SpeakerVerifier) -> None:
                 lip_state = detector.feed_video_frame(frame, ts)
                 frame = detector.draw_overlay(frame, lip_state)
 
-                # Noise-capture indicator
-                if ts < 2.1:
-                    cv2.putText(frame, "Calibrating noise…", (10, 95),
-                                cv2.FONT_HERSHEY_SIMPLEX, 0.55, (180, 180, 0), 2)
+                # Phase indicator
+                phase = detector._phase
+                if phase == "noise":
+                    ph_text, ph_col = "Phase 1/3: Stay quiet (noise capture)", (180, 180, 0)
+                elif phase == "calibration":
+                    ph_text, ph_col = "Phase 2/3: Speak normally (calibrating)", (0, 200, 200)
+                else:
+                    ph_text, ph_col = "Phase 3/3: Monitoring active", (0, 200, 0)
+                cv2.putText(frame, ph_text, (10, 95),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.52, ph_col, 2)
 
                 cv2.imshow("Proctoring Monitor  [Q = stop]", frame)
 

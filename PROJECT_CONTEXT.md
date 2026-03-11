@@ -64,6 +64,24 @@ D:\VS Code\audioVideo\
 
 ---
 
+## Decision matrix (the 3 required cases)
+| Voice detected | Similarity | Lips moving | Action |
+|---------------|------------|-------------|--------|
+| Yes | >= threshold | Yes | OK — enrolled speaking normally |
+| Yes | >= threshold | No | FLAG `audio_no_lip_sync` — audio playback suspected |
+| Yes | < threshold | Yes or No | FLAG `unknown_speaker` — someone else speaking |
+| Yes (whisper) | < threshold | — | FLAG `whisper_unknown` |
+| No | — | — | OK — silence |
+
+Overlap (two people speaking simultaneously): blended embedding drops below threshold → flagged as unknown_speaker.
+Turn-by-turn: each 1.5s verification window catches each speaker independently.
+
+## Session phases
+1. **Noise** (2 s) — stay quiet, captures ambient noise profile
+2. **Calibration** (10 s voiced) — enrolled person speaks, system learns live threshold
+   - Runs 5-7 verifications, threshold = `mean(scores) - 0.08`, clamped `[0.55, 0.82]`
+3. **Monitoring** — actual detection using calibrated threshold
+
 ## Key architecture decisions
 - **Audio is always primary** — lips never trigger an alert alone
 - **First 2 seconds**: ambient noise profile captured — candidate should stay quiet
