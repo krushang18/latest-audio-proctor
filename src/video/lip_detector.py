@@ -55,15 +55,6 @@ _LIP_OUTLINE = [
     375, 321, 405, 314, 17, 84, 181, 91, 146, 61,
 ]
 
-# Face mesh connections (subset: contours only — cheaper to draw than full tessellation)
-# These are the canonical MediaPipe face-oval + lips contour index pairs.
-# We build them manually since drawing_utils is gone.
-_FACE_OVAL = [
-    10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288,
-    397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136,
-    172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109, 10,
-]
-
 # ── Thresholds ────────────────────────────────────────────────────────────────
 MAR_SPEAKING    = 0.05
 MAR_YAWN        = 0.22
@@ -158,7 +149,7 @@ class LipDetector:
         )
 
     def draw_overlay(self, frame: np.ndarray, state: LipState) -> np.ndarray:
-        """Annotate frame with face oval, lip contour, MAR line and status text."""
+        """Annotate frame with lip contour, MAR line and status text."""
         h, w = frame.shape[:2]
 
         if not state.face_detected:
@@ -167,11 +158,6 @@ class LipDetector:
             return frame
 
         lm = self._last_lm  # type: ignore[union-attr]
-
-        # ── face oval (subtle) ───────────────────────────────────────────
-        oval_pts = [(int(lm[i].x * w), int(lm[i].y * h)) for i in _FACE_OVAL]
-        for i in range(len(oval_pts) - 1):
-            cv2.line(frame, oval_pts[i], oval_pts[i + 1], _C_OVAL, 1)
 
         # ── lip contour coloured by state ────────────────────────────────
         lip_col = _C_YAWN if state.is_yawning else (_C_SPEAK if state.is_speaking else _C_STILL)
